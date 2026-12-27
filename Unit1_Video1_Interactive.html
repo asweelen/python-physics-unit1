@@ -1,0 +1,592 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video 1: Starting Python: interactive examples</title><style>:root{--ink:#1f2937;--mut:#6b7280;--acc:#2563eb;--org:#ea580c;--grn:#16a34a;--red:#dc2626;--pur:#7c3aed;--bg:#f5f7fb;--card:#fff;--line:#dbe1ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header.top{background:#1f3a5f;color:#fff;padding:18px 16px}
+header.top h1{margin:0;font-size:22px}header.top p{margin:4px 0 0;opacity:.85;font-size:14px}
+nav.chips{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 10px;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+nav.chips a{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:#f9fafb}
+nav.chips a:hover{background:#e8eefc;border-color:var(--acc)}
+main{max-width:1000px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:16px 0;padding:14px 16px;scroll-margin-top:52px}
+.card h2{margin:4px 0 6px;font-size:19px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;color:#fff}
+.tag.v{background:var(--acc)}.tag.n{background:var(--org)}.tag.b{background:var(--pur)}
+.problem{margin:6px 0 10px}
+.problem .eq{font-family:Cambria,"Times New Roman",serif;font-size:16px;margin:4px 0;font-style:italic}
+.cols{display:flex;gap:14px;flex-wrap:wrap}
+.ctl{flex:1 1 250px;min-width:230px}
+.viz{flex:2 1 380px;min-width:260px}
+.viz canvas{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px;flex-wrap:wrap}
+.row label{flex:0 0 100%;font-weight:600;font-size:13px}
+.row input[type=range]{flex:1 1 120px;accent-color:var(--acc)}
+.row .val{min-width:84px;text-align:right;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+select,input[type=text],input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;max-width:100%}
+button{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:6px;cursor:pointer}
+button:hover{background:#e8eefc}button.pri{background:var(--acc);color:#fff}button.pri:hover{background:#1d4ed8}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+pre{margin:0;overflow:auto;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.out{background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:8px;margin:8px 0;position:relative}
+.out .hd{font:11px system-ui;color:#94a3b8;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.badge{font-size:11px;padding:1px 8px;border-radius:999px;background:#14532d;color:#bbf7d0}
+.badge.no{background:#334155;color:#cbd5e1}
+details{margin:6px 0;border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:#fafbfd}
+details summary{cursor:pointer;font-weight:600;font-size:13px;padding:3px 0}
+details pre.code{background:#f3f4f6;padding:8px;border-radius:6px;margin:6px 0}
+.kw{color:#7c3aed;font-weight:600}.cm{color:#6b7280}.st{color:#b45309}.nu{color:#0369a1}
+.notice{background:#fff7ed;border-left:4px solid var(--org);padding:6px 10px;margin-top:8px;border-radius:4px;font-size:14px}
+.tiles{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tile{font:12.5px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:#f9fafb}
+.tile.T{background:#dcfce7;border-color:#86efac}.tile.F{background:#fee2e2;border-color:#fca5a5}
+table.t{border-collapse:collapse;font-size:13px;margin:6px 0}table.t td,table.t th{border:1px solid var(--line);padding:3px 8px;text-align:right}
+.small{font-size:12.5px;color:var(--mut)}
+footer{max-width:1000px;margin:20px auto;padding:0 12px 30px;color:var(--mut);font-size:12.5px}
+@media (max-width:560px){.card{padding:10px}.card h2{font-size:17px}}
+</style></head><body>
+<header class="top"><h1>Video 1: Starting Python</h1><p>Data Analysis in Physics using Python (24UEPH61A), Unit I &middot; Pendulum, interactive mode and script mode, and where to run Python</p></header>
+<nav class="chips" id="chips"></nav><main id="cards"></main>
+<footer>Dr. Asweel Ahmed A Jaleel, Department of Physics, Sadakathullah Appa College, Tirunelveli. Everything on this page runs in your browser; nothing is sent anywhere. Orange tag: lecture-notes example. Blue tag: video example.</footer>
+<script>const DEMO={"code": {"v1_a": "T = 2 * 3.14159 * (1.0 / 9.8) ** 0.5\nprint(round(T, 3))", "v1_script": "# pendulum.py : period of a simple pendulum\nL = 1.0                      # length in m\ng = 9.8                      # m/s^2\nT = 2 * 3.14159 * (L / g) ** 0.5\nprint(\"Period T =\", round(T, 3), \"s\")", "v2_arith": "u, a, t = 25.0, -9.81, 2.0        # m/s, m/s^2, s\nv = u + a * t\ns = u * t + 0.5 * a * t ** 2\nprint(\"v =\", round(v, 2), \"m/s\")\nprint(\"s =\", round(s, 2), \"m\")", "v2_divmod": "total = 3725\nhours = total // 3600\nminutes = (total % 3600) // 60\nseconds = total % 60\nprint(hours, minutes, seconds)\nprint(7 / 2, 7 // 2, 7 % 2, 2 ** 10)", "v2_cmp": "V, I = 6.0, 0.30\nR = V / I\nprint(R == 20.0, R > 15, R != 20)\nprint(R > 10 and R < 30, R < 10 or R > 30, not R > 30)\nprint(0.1 + 0.2 == 0.3, abs((0.1 + 0.2) - 0.3) < 1e-9)", "v2_member": "lines = [404.66, 435.83, 546.07, 578.0]\nprint(546.07 in lines, 500.0 not in lines)\na = [1, 2]\nb = a\nc = [1, 2]\nprint(a is b, a is c, a == c)", "v2_types": "z = 3 + 4j\nprint(type(5), type(5.0), type(z), type(\"g\"))\nprint(abs(z), z.real, z.imag)\nname = \"Newton\"\nprint(name + \" \" + \"law\", name * 2, len(name))", "v3_list": "V = [1.0, 2.0, 3.0, 4.0]       # volts\nI = [0.21, 0.40, 0.62, 0.81]  # amperes\nV.append(5.0)\nI.append(1.01)\nprint(V, len(I))\nprint(V[0], V[-1], V[1:3])\nprint(round(sum(I), 2), max(I), min(I))\nR_first = V[0] / I[0]\nprint(round(R_first, 2))", "v3_tuple": "r = (3.0, 4.0, 0.0)               # position vector, m\nx, y, z = r\nmag = (x**2 + y**2 + z**2) ** 0.5\nprint(r[0], len(r), mag)", "v3_set": "prism = {589.0, 546.1, 435.8}\ngrating = {589.0, 589.6, 546.1, 435.8}\nprint(sorted(prism | grating))\nprint(sorted(prism & grating))\nprint(sorted(grating - prism))", "v3_dict": "g = {\"Moon\": 1.62, \"Mars\": 3.71, \"Earth\": 9.81}   # m/s^2\nm = 60.0\nprint(g[\"Mars\"])\ng[\"Jupiter\"] = 24.79\nprint(\"Moon\" in g, len(g))\nprint(round(m * g[\"Mars\"], 1), \"N on Mars\")", "v4_print": "g, dg = 9.7798, 0.0170\nprint(\"g = %.3f +/- %.3f m/s^2\" % (g, dg))\nprint(\"g = {:.3f} +/- {:.3f} m/s^2\".format(g, dg))\nprint(f\"g = {g:.3f} +/- {dg:.3f} m/s^2\")\nprint(f\"{6.62607015e-34:12.4e}\")", "v4_input": "L = float(input(\"pendulum length in m: \"))\nT = 2 * 3.141592653589793 * (L / 9.78) ** 0.5\nprint(f\"expected period = {T:.3f} s\")", "v4_resistor": "import math\nrho = float(input(\"resistivity in ohm m: \"))\nL = float(input(\"length in m: \"))\nd = float(input(\"diameter in mm: \")) * 1e-3\nA = math.pi * d ** 2 / 4\nR = rho * L / A\nprint(f\"R = {R:.3f} ohm\")", "v4_type": "x = input(\"enter a number: \")\nprint(type(x))\ny = eval(x)\nprint(type(y), y * 2)\nprint(type(eval(\"3 + 4\")))"}, "out": {"v1_a": "2.007", "v1_script": "Period T = 2.007 s", "v2_arith": "v = 5.38 m/s\ns = 30.38 m", "v2_divmod": "1 2 5\n3.5 3 1 1024", "v2_cmp": "True True False\nTrue False True\nFalse True", "v2_member": "True True\nTrue False True", "v2_types": "<class 'int'> <class 'float'> <class 'complex'> <class 'str'>\n5.0 3.0 4.0\nNewton law NewtonNewton 6", "v3_list": "[1.0, 2.0, 3.0, 4.0, 5.0] 5\n1.0 5.0 [2.0, 3.0]\n3.05 1.01 0.21\n4.76", "v3_tuple": "3.0 3 5.0", "v3_set": "[435.8, 546.1, 589.0, 589.6]\n[435.8, 546.1, 589.0]\n[589.6]", "v3_dict": "3.71\nTrue 4\n222.6 N on Mars", "v4_print": "g = 9.780 +/- 0.017 m/s^2\ng = 9.780 +/- 0.017 m/s^2\ng = 9.780 +/- 0.017 m/s^2\n  6.6261e-34", "v4_input": "pendulum length in m: 1.000\nexpected period = 2.009 s", "v4_resistor": "resistivity in ohm m: 1.7e-8\nlength in m: 2.0\ndiameter in mm: 0.50\nR = 0.173 ohm", "v4_type": "enter a number: 21\n<class 'str'>\n<class 'int'> 42\n<class 'int'>", "v4_err": "TypeError: unsupported operand type(s) for /: 'str' and 'float'"}};
+const NOTES={"1": {"code": "u, g, t, m = 25.0, 9.81, 2.0, 0.150        # m/s, m/s^2, s, kg\na = -g                                      # unary minus: downward\nv = u + a*t                                 # addition and multiplication\ns = u*t + 0.5*a*t**2                        # ** is the power operator\nK = 0.5*m*v**2\nprint(\"velocity after 2.0 s :\", v, \"m/s\")   # note the printed digits\nprint(f\"height after 2.0 s   : {s:.2f} m\")\nprint(f\"average velocity     : {(u + v)/2:.2f} m/s\")\nprint(f\"kinetic energy       : {K:.4f} J\")\nprint(f\"time to the top      : {u/g:.3f} s\")\nprint(f\"maximum height       : {u**2/(2*g):.3f} m\")", "out": "velocity after 2.0 s : 5.379999999999999 m/s\nheight after 2.0 s   : 30.38 m\naverage velocity     : 15.19 m/s\nkinetic energy       : 2.1708 J\ntime to the top      : 2.548 s\nmaximum height       : 31.855 m"}, "2": {"code": "total = 3725                 # seconds of recording\nhours   = total // 3600      # how many whole hours\nminutes = (total % 3600) // 60\nseconds = total % 60\nprint(f\"{total} s = {hours} h {minutes} min {seconds} s\")\n\nT = 2.0093                   # period of a 1 m pendulum, s\nn = int(total // T)          # complete oscillations in that time\nleft = total % T\nprint(\"complete oscillations:\", n)\nprint(\"time left over       : %.4f s\" % left)\nprint(\"swings are even?     \", n % 2 == 0)", "out": "3725 s = 1 h 2 min 5 s\ncomplete oscillations: 1853\ntime left over       : 1.7671 s\nswings are even?      False"}, "3": {"code": "m, g, e = 0.150, 9.81, 0.80      # kg, m/s^2, coefficient of restitution\nh = 2.00                          # initial drop height, m\nE = m*g*h                         # potential energy before the drop\npath, bounces = h, 0\n\nh *= e**2                         # *=  : h_new = e^2 h_old\npath += 2*h                       # +=  : up and down again\nbounces += 1\nE_after = m*g*h\nlost = E\nlost -= E_after                   # -=  : energy lost in the first bounce\n\nprint(f\"rebound height   : {h:.4f} m\")\nprint(f\"path so far      : {path:.4f} m   after {bounces} bounce\")\nprint(f\"energy before    : {E:.4f} J\")\nprint(f\"energy after     : {E_after:.4f} J\")\nprint(f\"energy lost      : {lost:.4f} J  ({100*lost/E:.1f} % of the original)\")\nv = (2*g*h)**0.5\nv /= 2                            # /=  : half the rebound speed\nprint(f\"half of the rebound speed: {v:.4f} m/s\")", "out": "rebound height   : 1.2800 m\npath so far      : 4.5600 m   after 1 bounce\nenergy before    : 2.9430 J\nenergy after     : 1.8835 J\nenergy lost      : 1.0595 J  (36.0 % of the original)\nhalf of the rebound speed: 2.5057 m/s"}, "4": {"code": "g = 9.81\nt1, t2 = 1.40, 1.45               # two timings of the same fall, s\nh1, h2 = 0.5*g*t1**2, 0.5*g*t2**2\nprint(f\"h1 = {h1:.4f} m,  h2 = {h2:.4f} m\")\nprint(\"equal times?      \", t1 == t2)\nprint(\"different times?  \", t1 != t2)\nprint(\"h1 greater?       \", h1 > h2)\nprint(\"h1 smaller?       \", h1 < h2)\nprint(\"h1 at least 9 m?  \", h1 >= 9.0)\nprint(\"h2 at most 11 m?  \", h2 <= 11.0)\nprint(\"0.1 + 0.2 == 0.3 ?\", 0.1 + 0.2 == 0.3)", "out": "h1 = 9.6138 m,  h2 = 10.3128 m\nequal times?       False\ndifferent times?   True\nh1 greater?        False\nh1 smaller?        True\nh1 at least 9 m?   True\nh2 at most 11 m?   True\n0.1 + 0.2 == 0.3 ? False"}, "5": {"code": "V, I = 11.5, 0.42            # volt, ampere measured across a resistor\nV_max, I_max, P_max = 12.0, 0.50, 5.0\nP = V*I                      # P = VI\nprint(\"power = %.3f W\" % P)\nsafe = (V <= V_max) and (I <= I_max) and (P <= P_max)\nprint(\"inside all three limits?\", safe)\nprint(\"any limit exceeded?    \", (V > V_max) or (I > I_max) or (P > P_max))\nprint(\"not safe?              \", not safe)", "out": "power = 4.830 W\ninside all three limits? True\nany limit exceeded?     False\nnot safe?               False"}, "6": {"code": "conductors = [\"copper\", \"aluminium\", \"silver\", \"gold\"]\nprint(\"is silver in the list?   \", \"silver\" in conductors)\nprint(\"is sulphur absent?       \", \"sulphur\" not in conductors)\n\nreadings = [0.42, 0.45, 0.44]       # ammeter readings, A\nalias = readings                    # another name for the SAME list\ncopy  = readings[:]                 # a genuine copy\nprint(\"alias is readings?       \", alias is readings)\nprint(\"copy  is readings?       \", copy is readings)\nprint(\"copy  is not readings?   \", copy is not readings)\nprint(\"but are they equal?      \", copy == readings)\nalias.append(0.43)                  # changing the alias...\nprint(\"readings after append    :\", readings)   # ...changes the original\nprint(\"the copy is untouched    :\", copy)\nresult = None\nprint(\"no result yet?           \", result is None)", "out": "is silver in the list?    True\nis sulphur absent?        True\nalias is readings?        True\ncopy  is readings?        False\ncopy  is not readings?    True\nbut are they equal?       True\nreadings after append    : [0.42, 0.45, 0.44, 0.43]\nthe copy is untouched    : [0.42, 0.45, 0.44]\nno result yet?            True"}, "7": {"code": "V = [2.0, 4.0, 6.0, 8.0, 10.0]          # applied voltage, V\nI = [0.09, 0.19, 0.28, 0.37, 0.47]      # measured current, A\nprint(\"number of readings:\", len(I))\nprint(\"first and last    :\", I[0], I[-1])\nprint(\"middle three      :\", I[1:4])\nR3 = V[2] / I[2]                        # Ohm's law, V = IR\nprint(f\"R from reading 3  : {R3:.2f} ohm\")\nI.append(0.56); V.append(12.0)          # a sixth reading\nprint(\"after append      :\", I)\nprint(f\"largest current   : {max(I)} A   smallest: {min(I)} A\")\nprint(f\"mean current      : {sum(I)/len(I):.4f} A\")\nprint(\"sorted descending :\", sorted(I, reverse=True))\nprint(\"position of 0.28 A:\", I.index(0.28))\nI.remove(0.56)\nprint(\"after remove      :\", I)", "out": "number of readings: 5\nfirst and last    : 0.09 0.47\nmiddle three      : [0.19, 0.28, 0.37]\nR from reading 3  : 21.43 ohm\nafter append      : [0.09, 0.19, 0.28, 0.37, 0.47, 0.56]\nlargest current   : 0.56 A   smallest: 0.09 A\nmean current      : 0.3267 A\nsorted descending : [0.56, 0.47, 0.37, 0.28, 0.19, 0.09]\nposition of 0.28 A: 2\nafter remove      : [0.09, 0.19, 0.28, 0.37, 0.47]"}, "8": {"code": "r = (3.0, 4.0, 12.0)                 # position vector, m\nx, y, z = r                          # unpacking\nprint(\"components:\", x, y, z)\nprint(f\"magnitude : {(x**2 + y**2 + z**2)**0.5:.1f} m\")\n\nu = (6.0, 8.0, 0.0)                  # a velocity, m/s\npair = r + u                         # tuples join end to end\nprint(\"joined    :\", pair, \"length\", len(pair))\nprint(\"how many zeros in u?\", u.count(0.0), \" position of 8.0:\", u.index(8.0))\nprint(\"is y = 4.0 one of the components of r?\", 4.0 in r)", "out": "components: 3.0 4.0 12.0\nmagnitude : 13.0 m\njoined    : (3.0, 4.0, 12.0, 6.0, 8.0, 0.0) length 6\nhow many zeros in u? 1  position of 8.0: 1\nis y = 4.0 one of the components of r? True"}, "9": {"code": "# Solar System facts from the NASA Planetary Fact Sheet\nrings   = {\"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\"}\nmagnet  = {\"Mercury\", \"Earth\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\"}\nmoons   = {\"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\"}\n\nprint(\"rings AND a magnetic field:\", sorted(rings & magnet))\nprint(\"rings OR  a magnetic field:\", sorted(rings | magnet))\nprint(\"magnetic field but no ring:\", sorted(magnet - rings))\nprint(\"one property but not both :\", sorted(rings ^ magnet))\nprint(\"is every ringed planet magnetic?\", rings <= magnet)\nprint(\"rings and a field and a moon:\", sorted(rings & magnet & moons))\nduplicates = {\"Earth\", \"Earth\", \"Mars\"}\nprint(\"a set keeps each item once:\", sorted(duplicates), len(duplicates))", "out": "rings AND a magnetic field: ['Jupiter', 'Neptune', 'Saturn', 'Uranus']\nrings OR  a magnetic field: ['Earth', 'Jupiter', 'Mercury', 'Neptune', 'Saturn', 'Uranus']\nmagnetic field but no ring: ['Earth', 'Mercury']\none property but not both : ['Earth', 'Mercury']\nis every ringed planet magnetic? True\nrings and a field and a moon: ['Jupiter', 'Neptune', 'Saturn', 'Uranus']\na set keeps each item once: ['Earth', 'Mars'] 2"}, "10": {"code": "# surface gravity in m/s^2, NASA Planetary Fact Sheet\ngravity = {\"Mercury\": 3.7, \"Venus\": 8.9, \"Earth\": 9.8, \"Mars\": 3.7,\n           \"Jupiter\": 23.1, \"Saturn\": 9.0, \"Uranus\": 8.7, \"Neptune\": 11.0}\nm = 60.0                                   # mass of a student, kg\nprint(\"g on Mars      :\", gravity[\"Mars\"], \"m/s^2\")\nprint(\"weight on Mars : %.1f N\" % (m*gravity[\"Mars\"]))      # W = mg\nprint(\"weight on Jupiter: %.1f N\" % (m*gravity[\"Jupiter\"]))\nprint(\"is Pluto in the table?\", \"Pluto\" in gravity)\nprint(\"g on Pluto (default 0):\", gravity.get(\"Pluto\", 0.0))\ngravity[\"Pluto\"] = 0.6                     # add an entry\ngravity.update({\"Moon\": 1.6})              # add another\nprint(\"now how many bodies?\", len(gravity))\nprint(\"names:\", sorted(gravity.keys()))\nprint(\"largest g:\", max(gravity.values()))\ndel gravity[\"Moon\"]\nprint(\"after deleting the Moon:\", len(gravity), \"bodies\")", "out": "g on Mars      : 3.7 m/s^2\nweight on Mars : 222.0 N\nweight on Jupiter: 1386.0 N\nis Pluto in the table? False\ng on Pluto (default 0): 0.0\nnow how many bodies? 10\nnames: ['Earth', 'Jupiter', 'Mars', 'Mercury', 'Moon', 'Neptune', 'Pluto', 'Saturn', 'Uranus', 'Venus']\nlargest g: 23.1\nafter deleting the Moon: 9 bodies"}, "11": {"code": "pi = 3.141592653589793\nM, R = 0.500, 0.050            # disc mass (kg) and radius (m)\nl    = 0.600                   # length of the suspension wire, m\nd    = 0.50e-3                 # diameter of the wire, m\nt20  = 109.8                   # time for 20 oscillations, s\n\na = d/2                        # radius of the wire\nT = t20/20                     # period\nI = M*R**2/2                   # disc about its own axis\nn = 8*pi*I*l/(a**4 * T**2)     # rigidity modulus\nprint(f\"wire radius a = {a*1e3:.3f} mm,  a^4 = {a**4:.3e} m^4\")\nprint(f\"period T      = {T:.3f} s\")\nprint(f\"moment of inertia I = {I:.3e} kg m^2\")\nprint(f\"rigidity modulus n  = {n:.3e} N/m^2 = {n/1e9:.1f} GPa\")", "out": "wire radius a = 0.250 mm,  a^4 = 3.906e-15 m^4\nperiod T      = 5.490 s\nmoment of inertia I = 6.250e-04 kg m^2\nrigidity modulus n  = 8.005e+10 N/m^2 = 80.1 GPa"}, "12": {"code": "t20   = 5.42                 # time for 20 oscillations of the cantilever, s\nwatch = 754                  # the bar was left swinging for this long, s\nT = t20/20\nprint(f\"period T = {T:.4f} s\")\nprint(\"whole oscillations in the run:\", int(watch // T))\nprint(\"time left over              : %.4f s\" % (watch % T))\nprint(f\"the run lasted {watch//60} min {watch % 60} s\")\n\npi = 3.141592653589793\nM, l, b, d = 0.500, 0.500, 25.0e-3, 3.00e-3        # kg, m, m, m\nY = 16*pi**2*M*l**3/(T**2 * b * d**3)\nprint(f\"Young's modulus Y = {Y:.3e} N/m^2 = {Y/1e9:.0f} GPa\")", "out": "period T = 0.2710 s\nwhole oscillations in the run: 2782\ntime left over              : 0.0780 s\nthe run lasted 12 min 34 s\nYoung's modulus Y = 1.991e+11 N/m^2 = 199 GPa"}, "13": {"code": "pi = 3.141592653589793\ng, r = 9.81, 1.10e-3              # m/s^2 and radius of the tube, m\nn_drops = 20\n\nm_air = 0.0\nm_air += 1.02e-3                  # +=  : 20 water drops formed in air, kg\nm_air /= n_drops                  # /=  : mass of one drop\ngamma = m_air*g/(2*pi*r)          # surface tension of water\nprint(f\"one drop in air     : {m_air*1e6:.2f} mg\")\nprint(f\"surface tension     : {gamma*1e3:.1f} mN/m\")\n\nm_oil = 0.0\nm_oil += 2.95e-3                  # 20 water drops formed under oil, kg\nm_oil /= n_drops\nrho_w, rho_oil = 1000.0, 870.0    # kg/m^3\nfactor = 1.0\nfactor -= rho_oil/rho_w           # -=  : buoyancy factor 1 - rho_oil/rho_water\ngamma_i = m_oil*g/(2*pi*r)\ngamma_i *= factor                 # *=  : correct for buoyancy\nprint(f\"one drop under oil  : {m_oil*1e6:.2f} mg\")\nprint(f\"buoyancy factor     : {factor:.3f}\")\nprint(f\"interfacial tension : {gamma_i*1e3:.1f} mN/m\")", "out": "one drop in air     : 51.00 mg\nsurface tension     : 72.4 mN/m\none drop under oil  : 147.50 mg\nbuoyancy factor     : 0.130\ninterfacial tension : 27.2 mN/m"}, "14": {"code": "# Step 1: calibrate the bridge wire with a 0.100 ohm standard\nl1_cal, l2_cal = 32.4, 39.3          # balance points, cm\nrho = 0.100/(l2_cal - l1_cal)        # resistance per cm of the wire\nprint(f\"resistance per cm  : {rho:.5f} ohm/cm\")\n\n# Step 2: the unknown against a 2.000 ohm standard\nY_known = 2.000\nl1, l2 = 45.2, 55.6                  # before and after interchanging\nX = Y_known + rho*(l2 - l1)\nprint(f\"unknown resistance X = {X:.4f} ohm\")\nprint(\"X larger than the standard? \", X > Y_known)\nprint(\"X smaller than 2.5 ohm?     \", X < 2.5)\nprint(\"balance points equal?       \", l1 == l2)\nprint(\"balance points differ?      \", l1 != l2)\nprint(\"shift at least 10 cm?       \", (l2 - l1) >= 10.0)\nprint(\"shift at most 15 cm?        \", (l2 - l1) <= 15.0)", "out": "resistance per cm  : 0.01449 ohm/cm\nunknown resistance X = 2.1507 ohm\nX larger than the standard?  True\nX smaller than 2.5 ohm?      True\nbalance points equal?        False\nbalance points differ?       True\nshift at least 10 cm?        True\nshift at most 15 cm?         True"}, "15": {"code": "pi = 3.141592653589793\nL, C, R = 10.0e-3, 1.00e-6, 10.0        # henry, farad, ohm\nf0 = 1/(2*pi*(L*C)**0.5)                 # resonant frequency\nQ  = (1/R)*(L/C)**0.5                    # quality factor\nf_drive = 1600.0                          # the signal generator setting, Hz\nprint(f\"resonant frequency f0 = {f0:.1f} Hz\")\nprint(f\"quality factor Q      = {Q:.1f}\")\nprint(f\"bandwidth f0/Q        = {f0/Q:.1f} Hz\")\n\nat_resonance = abs(f_drive - f0) <= f0/(2*Q)\nsharp        = Q >= 10.0\nprint(\"driven inside the half-power band?\", at_resonance)\nprint(\"resonance is sharp?               \", sharp)\nprint(\"usable as a tuned filter?         \", at_resonance and sharp)\nprint(\"needs retuning or a lower R?      \", (not at_resonance) or (not sharp))", "out": "resonant frequency f0 = 1591.5 Hz\nquality factor Q      = 10.0\nbandwidth f0/Q        = 159.2 Hz\ndriven inside the half-power band? True\nresonance is sharp?                True\nusable as a tuned filter?          True\nneeds retuning or a lower R?       False"}, "16": {"code": "lam = 589.29e-9                  # sodium D light, m (NIST: 588.995 and 589.592 nm)\nrings = [5, 10, 15, 20]          # the ring numbers that were measured\nD = [3.43e-3, 4.85e-3, 5.95e-3, 6.86e-3]      # their diameters, m\nprint(\"was ring 15 measured?  \", 15 in rings)\nprint(\"was ring 12 skipped?   \", 12 not in rings)\n\nbackup = D                       # NOT a copy: a second name for the same list\nsafe   = D[:]                    # a real copy\nprint(\"backup is D?           \", backup is D)\nprint(\"safe is not D?         \", safe is not D)\nD.append(7.72e-3)                # a fifth measurement, ring 25\nprint(\"backup grew too:       \", len(backup), \"entries\")\nprint(\"the real copy did not: \", len(safe), \"entries\")\n\nm = rings[2] - rings[0]          # 15 - 5 = 10 rings apart\nR = (D[2]**2 - D[0]**2)/(4*m*lam)\nprint(f\"radius of curvature R = {R:.3f} m\")", "out": "was ring 15 measured?   True\nwas ring 12 skipped?    True\nbackup is D?            True\nsafe is not D?          True\nbackup grew too:        5 entries\nthe real copy did not:  4 entries\nradius of curvature R = 1.003 m"}, "17": {"code": "g = 9.81\nload  = [0.050, 0.100, 0.150, 0.200, 0.250]      # kg\ndepr  = [1.8e-3, 3.6e-3, 5.5e-3, 7.3e-3, 9.1e-3] # depression, m\nl, b, d = 0.500, 25.0e-3, 3.00e-3                # m\nprint(\"number of loads :\", len(load))\nprint(\"first and last  :\", load[0], load[-1])\nprint(\"middle three    :\", depr[1:4])\nY1 = 4*g*l**3*load[2]/(b*d**3*depr[2])           # from the third reading\nprint(f\"Y from reading 3: {Y1/1e9:.0f} GPa\")\nslope = (load[4] - load[0])/(depr[4] - depr[0])  # m/y from the end points\nY2 = 4*g*l**3*slope/(b*d**3)\nprint(f\"slope m/y       : {slope:.2f} kg/m\")\nprint(f\"Y from the slope: {Y2/1e9:.0f} GPa\")\nprint(f\"largest depression: {max(depr)*1e3:.1f} mm   mean load: {sum(load)/len(load):.3f} kg\")", "out": "number of loads : 5\nfirst and last  : 0.05 0.25\nmiddle three    : [0.0036, 0.0055, 0.0073]\nY from reading 3: 198 GPa\nslope m/y       : 27.40 kg/m\nY from the slope: 199 GPa\nlargest depression: 9.1 mm   mean load: 0.150 kg"}, "18": {"code": "pi, mu0 = 3.141592653589793, 4e-7*3.141592653589793\nN, a, I, x = 50, 0.100, 0.500, 0.150        # turns, m, A, m\nB = mu0*N*I*a**2/(2*(a**2 + x**2)**1.5)     # field on the axis of the coil\ntheta = 30.0                                 # deflection, degrees\ntan_t = 0.5773502691896257                   # tan 30 degrees\nB_H = B/tan_t                                # Tan C: B = B_H tan(theta)\n\nfield = (B, B_H)                             # a two-component tuple, tesla\nBx, By = field                               # unpacking\nprint(f\"coil field  B   = {Bx*1e6:.2f} microtesla\")\nprint(f\"horizontal  B_H = {By*1e6:.2f} microtesla\")\nprint(f\"resultant       = {(Bx**2 + By**2)**0.5*1e6:.2f} microtesla\")\nprint(f\"deflection      = {theta} degrees,  tan = {tan_t:.4f}\")\nprint(\"is B_H one of the components?\", By in field)\nprint(\"number of components:\", len(field))", "out": "coil field  B   = 26.81 microtesla\nhorizontal  B_H = 46.44 microtesla\nresultant       = 53.62 microtesla\ndeflection      = 30.0 degrees,  tan = 0.5774\nis B_H one of the components? True\nnumber of components: 2"}, "19": {"code": "# Strong Hg I lines in nanometres, NIST Atomic Spectra Database\nprism   = {404.66, 435.83, 546.07, 578.0}          # 578.0: the unresolved yellow\ngrating = {404.66, 435.83, 546.07, 576.96, 579.07}\nprint(\"seen in both instruments:\", sorted(prism & grating))\nprint(\"all lines recorded      :\", sorted(prism | grating))\nprint(\"only with the grating   :\", sorted(grating - prism))\nprint(\"only with the prism     :\", sorted(prism - grating))\nprint(\"not common to both      :\", sorted(prism ^ grating))\nprint(\"does the prism show every grating line?\", grating <= prism)\nprint(\"lines counted by the grating:\", len(grating))\n\n# the set difference hands over the yellow doublet; now the resolving power\nlam1, lam2 = sorted(grating - prism)     # unpack the two lines\ndl     = lam2 - lam1                     # wavelength difference, nm\nlmean  = (lam1 + lam2)/2                 # mean wavelength, nm\nR_need = lmean/dl                        # R = lambda/dlambda\nprint(f\"yellow doublet: {lam1} nm and {lam2} nm, difference {dl:.2f} nm\")\nprint(f\"resolving power needed: {R_need:.0f}\")\nm, N = 1, 600*10                         # first order; 600 lines/mm lit over 10 mm\nprint(f\"grating R = mN = {m*N}; resolves the doublet? {m*N >= R_need}\")", "out": "seen in both instruments: [404.66, 435.83, 546.07]\nall lines recorded      : [404.66, 435.83, 546.07, 576.96, 578.0, 579.07]\nonly with the grating   : [576.96, 579.07]\nonly with the prism     : [578.0]\nnot common to both      : [576.96, 578.0, 579.07]\ndoes the prism show every grating line? False\nlines counted by the grating: 5\nyellow doublet: 576.96 nm and 579.07 nm, difference 2.11 nm\nresolving power needed: 274\ngrating R = mN = 6000; resolves the doublet? True"}, "20": {"code": "# wavelengths in nm from the NIST Atomic Spectra Database (Hg I)\nline = {\"violet\": 404.66, \"blue\": 435.83, \"green\": 546.07, \"yellow\": 576.96}\nA, B = 1.5043, 4188.0          # Cauchy constants from a student run, B in nm^2\nmu = {}\nmu[\"violet\"] = A + B/line[\"violet\"]**2\nmu[\"blue\"]   = A + B/line[\"blue\"]**2\nmu[\"green\"]  = A + B/line[\"green\"]**2\nmu[\"yellow\"] = A + B/line[\"yellow\"]**2\nprint(\"colours measured:\", sorted(mu.keys()))\nprint(\"is red in the table?\", \"red\" in mu)\nprint(\"refractive index at 546 nm: %.5f\" % mu[\"green\"])\nprint(\"largest index: %.5f   smallest: %.5f\" % (max(mu.values()), min(mu.values())))\nomega = (mu[\"violet\"] - mu[\"yellow\"])/(mu[\"yellow\"] - 1)\nprint(\"dispersive power omega = %.4f\" % omega)\nmu.update({\"red\": A + B/656.3**2})\nprint(\"after adding red:\", len(mu), \"entries, mu_red = %.5f\" % mu[\"red\"])\ndel mu[\"blue\"]\nprint(\"after deleting blue:\", sorted(mu.keys()))", "out": "colours measured: ['blue', 'green', 'violet', 'yellow']\nis red in the table? False\nrefractive index at 546 nm: 1.51834\nlargest index: 1.52988   smallest: 1.51688\ndispersive power omega = 0.0251\nafter adding red: 5 entries, mu_red = 1.51402\nafter deleting blue: ['green', 'red', 'violet', 'yellow']"}};
+/* ===== shared library: Python-style number printing, plotting, cards, tiny Python evaluator ===== */
+const PI = 3.141592653589793;
+const COL = {ink:'#1f2937',mut:'#6b7280',acc:'#2563eb',org:'#ea580c',grn:'#16a34a',red:'#dc2626',pur:'#7c3aed',grid:'#e5e7eb',teal:'#0d9488',yel:'#ca8a04'};
+
+/* ---------- Python-like formatting ---------- */
+function pyf(x){                       // repr(float)
+  if (typeof x === 'string') return x;
+  if (Number.isNaN(x)) return 'nan';
+  if (!isFinite(x)) return x > 0 ? 'inf' : '-inf';
+  if (x === 0) return (Object.is(x, -0)) ? '-0.0' : '0.0';
+  const sgn = x < 0 ? '-' : ''; const a = Math.abs(x);
+  const e = a.toExponential();         // shortest digits, like repr
+  const m = e.match(/^(\d)(?:\.(\d+))?e([+-]\d+)$/);
+  const digits = m[1] + (m[2] || ''); const ex = parseInt(m[3], 10);
+  if (ex < -4 || ex >= 16) {
+    let mant = digits[0] + (digits.length > 1 ? '.' + digits.slice(1) : '');
+    return sgn + mant + 'e' + (ex < 0 ? '-' : '+') + String(Math.abs(ex)).padStart(2, '0');
+  }
+  let s;
+  if (ex >= 0) {
+    if (digits.length <= ex + 1) s = digits.padEnd(ex + 1, '0') + '.0';
+    else s = digits.slice(0, ex + 1) + '.' + digits.slice(ex + 1);
+  } else s = '0.' + '0'.repeat(-ex - 1) + digits;
+  return sgn + s;
+}
+function pyi(x){ return String(Math.trunc(x)); }
+function fixed(x, n){
+  x = Number(x); if (!isFinite(x)) return pyf(x);
+  const a = Math.abs(x); let s = a.toFixed(n);
+  const ex = a.toFixed(Math.min(100, n + 40)), dot = ex.indexOf('.'), digs = ex.replace('.', ''), cut = dot + n;
+  if (/^50*$/.test(digs.slice(cut))) {                 // exact tie: Python rounds half to even
+    const kept = digs.slice(0, cut);
+    if ((+kept[kept.length - 1]) % 2 === 0) s = n > 0 ? kept.slice(0, dot) + '.' + kept.slice(dot) : kept;
+  }
+  return (x < 0 || Object.is(x, -0) ? '-' : '') + s;
+}
+function expo(x, n){
+  x = Number(x); if (!isFinite(x)) return pyf(x);
+  const a = Math.abs(x); let s = a.toExponential(n);
+  if (a !== 0) {
+    const ex = a.toExponential(Math.min(100, n + 40)), [m, e] = ex.split('e'), digs = m.replace('.', ''), kept = digs.slice(0, n + 1), tail = digs.slice(n + 1);
+    if (/^50*$/.test(tail) && (+kept[kept.length - 1]) % 2 === 0) s = (n > 0 ? kept[0] + '.' + kept.slice(1) : kept) + 'e' + e;
+  }
+  s = s.replace(/e([+-])(\d)$/, 'e$10$2');
+  return (x < 0 ? '-' : '') + s;
+}
+function pyround(x, n){ return parseFloat(Number(x).toFixed(n)); }
+function pyl(a){ return '[' + a.map(v => typeof v === 'string' ? "'" + v + "'" : pyf(v)).join(', ') + ']'; }
+function pys(a){ return '[' + a.map(v => "'" + v + "'").join(', ') + ']'; }
+function pyt(a){ return '(' + a.map(pyf).join(', ') + (a.length === 1 ? ',' : '') + ')'; }
+function pyb(b){ return b ? 'True' : 'False'; }
+const pyfloor = (a, b) => Math.floor(a / b);
+const pymod = (a, b) => { const r = a % b; return (r !== 0 && (r < 0) !== (b < 0)) ? r + b : r; };
+function genfmt(x, p){                 // Python format 'g'
+  if (x === 0) return '0';
+  if (p === 0) p = 1;
+  const ex2 = parseInt(expo(x, p - 1).split('e')[1], 10);
+  let s;
+  if (ex2 >= -4 && ex2 < p) { s = fixed(x, Math.max(0, p - 1 - ex2)); if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, ''); }
+  else { let t = expo(x, p - 1); let [m, e] = t.split('e'); if (m.includes('.')) m = m.replace(/0+$/, '').replace(/\.$/, ''); s = m + 'e' + e; }
+  return s;
+}
+function pyformat(x, spec){            // subset of format-spec mini language
+  const m = spec.match(/^(?:(.)?([<>^]))?([+ -])?(,)?(\d+)?(?:\.(\d+))?([feEgdn%s])?$/);
+  if (!m) return null;
+  let [, fill, align, sign, comma, width, prec, type] = m;
+  fill = fill || ' ';
+  let s; const neg = x < 0; let ax = Math.abs(x);
+  if (!type) type = Number.isInteger(x) ? 'd' : 'g';
+  const p = prec === undefined ? undefined : parseInt(prec, 10);
+  if (type === 'f') s = fixed(ax, p === undefined ? 6 : p);
+  else if (type === 'e') s = expo(ax, p === undefined ? 6 : p);
+  else if (type === 'E') s = expo(ax, p === undefined ? 6 : p).toUpperCase();
+  else if (type === 'g' || type === 'n') s = (p === undefined && Number.isInteger(ax)) ? pyf(ax).replace(/\.0$/, '') : genfmt(ax, p === undefined ? 6 : p);
+  else if (type === 'd') s = String(Math.round(ax));
+  else if (type === '%') s = (ax * 100).toFixed(p === undefined ? 6 : p) + '%';
+  else s = String(ax);
+  if (comma) { const [ip, fp] = s.split('.'); s = ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (fp !== undefined ? '.' + fp : ''); }
+  let sg = neg ? '-' : (sign === '+' ? '+' : (sign === ' ' ? ' ' : ''));
+  s = sg + s;
+  const w = width ? parseInt(width, 10) : 0;
+  if (s.length < w) {
+    const pad = w - s.length;
+    if (!align) align = '>';
+    if (align === '<') s = s + fill.repeat(pad);
+    else if (align === '>') s = fill.repeat(pad) + s;
+    else s = fill.repeat(Math.floor(pad / 2)) + s + fill.repeat(Math.ceil(pad / 2));
+  }
+  return s;
+}
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/* ---------- DOM helpers ---------- */
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  if (props) for (const k in props) {
+    if (k === 'html') e.innerHTML = props[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), props[k]);
+    else if (k === 'class') e.className = props[k];
+    else e.setAttribute(k, props[k]);
+  }
+  for (const kid of kids.flat()) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(kid));
+  return e;
+}
+function hilite(code){
+  let s = esc(code);
+  const kw = /\b(import|from|in|not|and|or|is|print|del|None|True|False|input|float|int|round|len|sorted|max|min|sum)\b/g;
+  s = s.replace(/(#.*)$/gm, '\u0001$1\u0002');
+  const parts = s.split(/(\u0001.*?\u0002)/g).map(p => {
+    if (p.startsWith('\u0001')) return '<span class="cm">' + p.slice(1, -1) + '</span>';
+    return p.replace(/(&quot;.*?&quot;|"[^"\n]*"|'[^'\n]*')/g, '\u0003$1\u0004').split(/(\u0003.*?\u0004)/g).map(q => {
+      if (q.startsWith('\u0003')) return '<span class="st">' + q.slice(1, -1) + '</span>';
+      return q.replace(kw, '<span class="kw">$1</span>').replace(/\b(\d+\.?\d*(?:e[+-]?\d+)?)\b/g, '<span class="nu">$1</span>');
+    }).join('');
+  });
+  return parts.join('');
+}
+
+/* ---------- canvas helpers ---------- */
+function ctx2d(cv, hgt){
+  const w = Math.max(200, Math.floor(cv.parentElement.clientWidth || 600));
+  const dpr = window.devicePixelRatio || 1;
+  cv.style.height = hgt + 'px';
+  cv.width = Math.round(w * dpr); cv.height = Math.round(hgt * dpr);
+  const c = cv.getContext('2d');
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.clearRect(0, 0, w, hgt);
+  c.font = '12px system-ui,Arial,sans-serif';
+  return {c, w, h: hgt};
+}
+function niceTicks(lo, hi, n){
+  n = n || 5; const span = hi - lo; if (!(span > 0)) return [lo];
+  const raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  const st = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
+  const out = []; for (let v = Math.ceil(lo / st - 1e-9) * st; v <= hi + st * 1e-9; v += st) out.push(Math.abs(v) < st * 1e-9 ? 0 : v);
+  out.step = st; return out;
+}
+function tickLabel(v, st){
+  if (v === 0) return '0';
+  const a = Math.abs(v);
+  if (a >= 1e5 || a < 1e-3) return expo(v, 1).replace('e+0', 'e').replace('e-0', 'e-').replace('e+', 'e');
+  const dec = Math.max(0, -Math.floor(Math.log10(st) + 1e-9));
+  return v.toFixed(Math.min(dec, 6));
+}
+function plot(cv, hgt, o){
+  const {c, w} = ctx2d(cv, hgt);
+  const m = Object.assign({l: 54, r: 14, t: o.title ? 26 : 12, b: 40}, o.pad || {});
+  const pw = w - m.l - m.r, ph = hgt - m.t - m.b;
+  const X = x => m.l + (x - o.xmin) / (o.xmax - o.xmin) * pw;
+  const Y = y => m.t + ph - (y - o.ymin) / (o.ymax - o.ymin) * ph;
+  c.fillStyle = COL.ink; c.strokeStyle = COL.grid; c.lineWidth = 1;
+  const xt = o.xticks || niceTicks(o.xmin, o.xmax, Math.max(3, Math.floor(pw / 90)));
+  const yt = o.yticks || niceTicks(o.ymin, o.ymax, Math.max(3, Math.floor(ph / 50)));
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  xt.forEach(v => { const px = X(v); c.beginPath(); c.moveTo(px, m.t); c.lineTo(px, m.t + ph); c.stroke(); c.fillStyle = COL.mut; c.fillText(o.xtl ? o.xtl(v) : tickLabel(v, xt.step), px, m.t + ph + 5); });
+  c.textAlign = 'right'; c.textBaseline = 'middle';
+  yt.forEach(v => { const py = Y(v); c.beginPath(); c.moveTo(m.l, py); c.lineTo(m.l + pw, py); c.stroke(); c.fillStyle = COL.mut; c.fillText(o.ytl ? o.ytl(v) : tickLabel(v, yt.step), m.l - 6, py); });
+  c.strokeStyle = '#9ca3af'; c.strokeRect(m.l, m.t, pw, ph);
+  c.fillStyle = COL.ink; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  if (o.xlabel) c.fillText(o.xlabel, m.l + pw / 2, hgt - 6);
+  if (o.ylabel) { c.save(); c.translate(13, m.t + ph / 2); c.rotate(-Math.PI / 2); c.fillText(o.ylabel, 0, 0); c.restore(); }
+  if (o.title) { c.font = 'bold 13px system-ui,Arial'; c.fillText(o.title, m.l + pw / 2, 17); c.font = '12px system-ui,Arial'; }
+  c.save(); c.beginPath(); c.rect(m.l, m.t, pw, ph); c.clip();
+  (o.vlines || []).forEach(l => { c.strokeStyle = l.c || COL.mut; c.setLineDash(l.dash === false ? [] : [5, 4]); c.lineWidth = l.lw || 1.3; c.beginPath(); c.moveTo(X(l.x), m.t); c.lineTo(X(l.x), m.t + ph); c.stroke(); });
+  (o.hlines || []).forEach(l => { c.strokeStyle = l.c || COL.mut; c.setLineDash(l.dash === false ? [] : [5, 4]); c.lineWidth = l.lw || 1.3; c.beginPath(); c.moveTo(m.l, Y(l.y)); c.lineTo(m.l + pw, Y(l.y)); c.stroke(); });
+  c.setLineDash([]);
+  (o.bands || []).forEach(b => { c.fillStyle = b.c || 'rgba(37,99,235,.12)'; c.fillRect(X(b.x0), m.t, X(b.x1) - X(b.x0), ph); });
+  (o.series || []).forEach(s => {
+    c.strokeStyle = s.c || COL.acc; c.fillStyle = s.c || COL.acc; c.lineWidth = s.lw || 2;
+    if (s.t === 'line' || s.t === 'dash') {
+      c.setLineDash(s.t === 'dash' ? [6, 4] : []); c.beginPath();
+      s.x.forEach((xv, i) => { const px = X(xv), py = Y(s.y[i]); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); c.setLineDash([]);
+    } else if (s.t === 'pts') {
+      s.x.forEach((xv, i) => { c.beginPath(); c.arc(X(xv), Y(s.y[i]), s.r || 4.5, 0, 7); if (s.open) { c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.stroke(); } else c.fill(); });
+    } else if (s.t === 'bar') {
+      const bw = (s.w || 0.7) * (X(s.x[1] !== undefined ? s.x[1] : s.x[0] + 1) - X(s.x[0]));
+      s.x.forEach((xv, i) => { const y0 = Y(Math.max(o.ymin, 0)), y1 = Y(s.y[i]); c.fillStyle = (s.cols && s.cols[i]) || s.c || COL.acc; c.fillRect(X(xv) - Math.abs(bw) / 2, Math.min(y0, y1), Math.abs(bw), Math.abs(y0 - y1)); });
+    }
+  });
+  c.restore();
+  (o.texts || []).forEach(t => { c.fillStyle = t.c || COL.ink; c.textAlign = t.a || 'left'; c.textBaseline = 'middle'; c.font = (t.b ? 'bold ' : '') + '12px system-ui,Arial'; c.fillText(t.s, X(t.x) + (t.dx || 0), Y(t.y) + (t.dy || 0)); });
+  c.textBaseline = 'alphabetic';
+  const g = {c, w, h: hgt, X, Y, m, pw, ph};
+  if (o.after) o.after(g);
+  return g;
+}
+function arrow(c, x0, y0, x1, y1, col, lw){
+  c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw || 2;
+  c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+  const a = Math.atan2(y1 - y0, x1 - x0), L = 9;
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - L * Math.cos(a - 0.4), y1 - L * Math.sin(a - 0.4)); c.lineTo(x1 - L * Math.cos(a + 0.4), y1 - L * Math.sin(a + 0.4)); c.closePath(); c.fill();
+}
+function label(c, s, x, y, col, align, bold, size){
+  c.fillStyle = col || COL.ink; c.textAlign = align || 'left'; c.textBaseline = 'middle';
+  c.font = (bold ? 'bold ' : '') + (size || 12) + 'px system-ui,Arial'; c.fillText(s, x, y); c.font = '12px system-ui,Arial';
+}
+function drawPendulum(c, w, hgt, Lm, Lmax, theta, opt){
+  opt = opt || {};
+  const px = w / 2, py = 24, len = 26 + (hgt - 70) * (Lm / Lmax);
+  c.strokeStyle = '#9ca3af'; c.lineWidth = 6; c.beginPath(); c.moveTo(px - 60, py); c.lineTo(px + 60, py); c.stroke();
+  const bx = px + len * Math.sin(theta), by = py + len * Math.cos(theta);
+  c.strokeStyle = COL.ink; c.lineWidth = 1.6; c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
+  c.fillStyle = COL.org; c.beginPath(); c.arc(bx, by, 13, 0, 7); c.fill();
+  c.strokeStyle = '#d1d5db'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(px, py); c.lineTo(px, py + len + 18); c.stroke(); c.setLineDash([]);
+  return {px, py, len, bx, by};
+}
+
+/* ---------- cards ---------- */
+const CARDS = [];
+function card(spec){
+  const S = Object.assign({}, spec.init || {});
+  const ctlDefaults = {};
+  const root = h('section', {class: 'card', id: spec.id});
+  root.append(h('span', {class: 'tag ' + (spec.kind || 'v')}, spec.tag), h('h2', null, spec.title));
+  if (spec.problem) root.append(h('div', {class: 'problem', html: spec.problem}));
+  const cols = h('div', {class: 'cols'}); const ctl = h('div', {class: 'ctl'}); const viz = h('div', {class: 'viz'});
+  cols.append(ctl, viz); root.append(cols);
+  const vals = {};     // value displays
+  const widgets = {};
+  (spec.controls || []).forEach(k => {
+    if (k.type === 'range' || !k.type) {
+      S[k.k] = k.val; ctlDefaults[k.k] = k.val;
+      const inp = h('input', {type: 'range', min: k.min, max: k.max, step: k.step, value: k.val});
+      const vs = h('span', {class: 'val'});
+      const show = () => { vs.textContent = (k.fmt ? k.fmt(S[k.k]) : S[k.k]) + (k.unit ? ' ' + k.unit : ''); };
+      inp.addEventListener('input', () => { S[k.k] = parseFloat(inp.value); show(); redraw(); });
+      show(); widgets[k.k] = {inp, show};
+      ctl.append(h('div', {class: 'row'}, h('label', null, k.label), inp, vs));
+    } else if (k.type === 'select') {
+      S[k.k] = k.val; ctlDefaults[k.k] = k.val;
+      const sel = h('select', null, k.opts.map(o => h('option', {value: o[0]}, o[1])));
+      sel.value = k.val;
+      sel.addEventListener('change', () => { S[k.k] = isNaN(sel.value) || k.str ? sel.value : parseFloat(sel.value); if (k.onchange) k.onchange(S, widgets, redraw); redraw(); });
+      widgets[k.k] = {sel};
+      ctl.append(h('div', {class: 'row'}, h('label', null, k.label), sel));
+    } else if (k.type === 'text') {
+      S[k.k] = k.val; ctlDefaults[k.k] = k.val;
+      const inp = h('input', {type: 'text', value: k.val, style: 'flex:1 1 150px'});
+      inp.addEventListener('input', () => { S[k.k] = inp.value; redraw(); });
+      widgets[k.k] = {inp};
+      ctl.append(h('div', {class: 'row'}, h('label', null, k.label), inp));
+    } else if (k.type === 'buttons') {
+      ctl.append(h('div', {class: 'btns'}, k.btns.map(b => h('button', {class: b.pri ? 'pri' : '', onclick: () => { b.act(S, widgets, redraw); redraw(); }}, b.label))));
+    } else if (k.type === 'html') {
+      ctl.append(h('div', {html: k.html}));
+    }
+  });
+  const extra = h('div'); (spec.fullExtra ? root : ctl).append(extra);
+  const btnRow = h('div', {class: 'btns'});
+  let playing = false, t = 0, raf = 0, last = 0, tslider = null, visible = false;
+  const dur = spec.anim || 0;
+  if (dur) {
+    const pb = h('button', {class: 'pri'}, '⏸ Pause');
+    pb.addEventListener('click', () => { playing = !playing; pb.textContent = playing ? '⏸ Pause' : '▶ Play'; if (playing) loop(); });
+    tslider = h('input', {type: 'range', min: 0, max: dur, step: dur / 400, value: 0, style: 'flex:1 1 120px'});
+    tslider.addEventListener('input', () => { t = parseFloat(tslider.value); playing = false; pb.textContent = '▶ Play'; redraw(true); });
+    ctl.append(h('div', {class: 'row'}, h('label', null, 'Time (animation)'), tslider));
+    btnRow.append(pb); spec._pb = pb; playing = true;
+  }
+  const rb = h('button', null, '↺ Reset values');
+  rb.addEventListener('click', () => { Object.assign(S, ctlDefaults); (spec.controls || []).forEach(k => { const wdg = widgets[k.k]; if (!wdg) return; if (wdg.inp) { wdg.inp.value = S[k.k]; if (wdg.show) wdg.show(); } if (wdg.sel) wdg.sel.value = S[k.k]; }); if (spec.reset) spec.reset(S, widgets); redraw(); });
+  btnRow.append(rb); ctl.append(btnRow);
+  const cvs = (spec.plots || []).map(p => { const cv = h('canvas'); viz.append(cv); return cv; });
+  const outBox = h('div', {class: 'out'}); const outHd = h('div', {class: 'hd'}); const outPre = h('pre');
+  outBox.append(outHd, outPre); viz.append(outBox);
+  const tiles = h('div'); viz.append(tiles);
+  const det1 = h('details'); det1.append(h('summary', null, 'Show the Python program'), h('pre', {class: 'code'}));
+  const det2 = h('details'); det2.append(h('summary', null, 'Output printed in the lecture notes / video'), h('pre', {class: 'code'}));
+  root.append(det1, det2);
+  if (spec.noOut) outBox.style.display = 'none';
+  if (!spec.code) det1.style.display = 'none';
+  if (!spec.ref && !spec.refText) det2.style.display = 'none';
+  if (spec.notice) root.append(h('div', {class: 'notice', html: '<b>What to notice.</b> ' + spec.notice}));
+  document.getElementById('cards').append(root);
+  let D = {};
+  function redraw(fromSlider){
+    D = spec.calc ? spec.calc(S) : {};
+    const lines = spec.lines(S, D);
+    outPre.textContent = lines.join('\n');
+    const ref = spec.ref ? spec.ref(S) : null;
+    const same = ref != null && ref.trim().replace(/[ \t]+/g, ' ') === lines.join('\n').trim().replace(/[ \t]+/g, ' ');
+    outHd.innerHTML = '<span>Live output (computed in your browser)</span>' + (ref != null ? '<span class="badge ' + (same ? '' : 'no') + '">' + (same ? '✓ same as the notes' : 'your values differ from the notes') + '</span>' : '');
+    det1.lastChild.innerHTML = hilite(spec.code ? spec.code(S) : '');
+    det2.lastChild.textContent = ref != null ? ref : (spec.refText || '');
+    if (spec.tiles) { tiles.innerHTML = ''; const tl = h('div', {class: 'tiles'}); spec.tiles(S, D).forEach(([a, b]) => tl.append(h('span', {class: 'tile ' + (b === true || b === 'ok' ? 'T' : b === false || b === 'bad' ? 'F' : '')}, a + (typeof b === 'boolean' ? '  →  ' + pyb(b) : '')))); tiles.append(tl); }
+    if (spec.extra) spec.extra(S, D, extra, redraw);
+    cvs.forEach((cv, i) => { if (cv.parentElement.clientWidth > 0) spec.plots[i].draw(cv, S, D, t); });
+    card.last = {lines, S, D};
+  }
+  function loop(){
+    cancelAnimationFrame(raf); if (!playing || !visible) return; last = performance.now();
+    const step = ts => { if (!playing || !visible) return; const dt = Math.min(0.1, (ts - last) / 1000); last = ts; t += dt; if (t > dur) t = 0; tslider.value = t; redraw(true); raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  }
+  const api = {id: spec.id, S, redraw, get lines(){ return spec.lines(S, spec.calc ? spec.calc(S) : {}); }, ref: () => spec.ref ? spec.ref(S) : null, setT: v => { t = v; playing = false; redraw(true); }};
+  if (dur) {
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && playing) loop(); }, {threshold: 0.05}).observe(root);
+  }
+  CARDS.push(api); window.__cards = CARDS;
+  setTimeout(redraw, 0);
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => redraw(true), 120); });
+  return api;
+}
+function buildNav(){
+  const nav = document.getElementById('chips');
+  document.querySelectorAll('.card').forEach(cd => { const a = h('a', {href: '#' + cd.id}, cd.querySelector('h2').textContent); nav.append(a); });
+}
+
+/* ---------- a small Python expression evaluator (for the 'interactive mode' demo) ---------- */
+function pyTokens(s){
+  const t = []; let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    let m;
+    if ((m = /^(\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+(?:[eE][+-]?\d+)?)/.exec(s.slice(i)))) { t.push({k: 'num', v: m[1]}); i += m[1].length; continue; }
+    if ((m = /^[A-Za-z_]\w*/.exec(s.slice(i)))) { t.push({k: 'id', v: m[0]}); i += m[0].length; continue; }
+    if ((m = /^("([^"]*)"|'([^']*)')/.exec(s.slice(i)))) { t.push({k: 'str', v: m[2] !== undefined ? m[2] : m[3]}); i += m[0].length; continue; }
+    if (s.startsWith('**', i)) { t.push({k: 'op', v: '**'}); i += 2; continue; }
+    if (s.startsWith('//', i)) { t.push({k: 'op', v: '//'}); i += 2; continue; }
+    if ('+-*/%(),='.includes(ch)) { t.push({k: 'op', v: ch}); i++; continue; }
+    throw new Error('SyntaxError: invalid character ' + JSON.stringify(ch));
+  }
+  return t;
+}
+function pyEval(src, env){            // values are {t:'int'|'float'|'str', v}
+  const T = pyTokens(src); let p = 0;
+  const peek = () => T[p], next = () => T[p++];
+  const num = (v, f) => ({t: f ? 'float' : 'int', v});
+  const isnum = x => x.t === 'int' || x.t === 'float';
+  const FUN = {
+    round: a => { if (a.length === 1) { const x = a[0].v, r = Math.round(x), fl = Math.floor(x); return num((Math.abs(x - fl - 0.5) < 1e-12) ? (fl % 2 === 0 ? fl : fl + 1) : r, false); } return num(pyround(a[0].v, a[1].v), a[0].t === 'float' || true); },
+    abs: a => num(Math.abs(a[0].v), a[0].t === 'float'),
+    float: a => num(Number(a[0].v), true), int: a => num(Math.trunc(Number(a[0].v)), false), str: a => ({t: 'str', v: show(a[0])}), len: a => num(a[0].v.length, false),
+  };
+  function show(x){ return x.t === 'str' ? x.v : x.t === 'float' ? pyf(x.v) : String(x.v); }
+  function atom(){
+    const k = next(); if (!k) throw new Error('SyntaxError: unexpected end of input');
+    if (k.k === 'num') return num(parseFloat(k.v), /[.eE]/.test(k.v));
+    if (k.k === 'str') return {t: 'str', v: k.v};
+    if (k.k === 'op' && k.v === '(') { const v = expr(); const c = next(); if (!c || c.v !== ')') throw new Error("SyntaxError: '(' was never closed"); return v; }
+    if (k.k === 'id') {
+      if (peek() && peek().v === '(') {
+        next(); const args = [];
+        if (peek() && peek().v !== ')') { args.push(expr()); while (peek() && peek().v === ',') { next(); args.push(expr()); } }
+        const c = next(); if (!c || c.v !== ')') throw new Error("SyntaxError: '(' was never closed");
+        if (!FUN[k.v]) throw new Error("NameError: name '" + k.v + "' is not defined");
+        return FUN[k.v](args);
+      }
+      if (k.v === 'pi') { if (!('pi' in env)) throw new Error("NameError: name 'pi' is not defined"); }
+      if (!(k.v in env)) throw new Error("NameError: name '" + k.v + "' is not defined");
+      return env[k.v];
+    }
+    throw new Error('SyntaxError: invalid syntax');
+  }
+  function unary(){ const k = peek(); if (k && k.k === 'op' && (k.v === '-' || k.v === '+')) { next(); const v = unary(); return k.v === '-' ? num(-v.v, v.t === 'float') : v; } return power(); }
+  function power(){ const b = atom(); const k = peek(); if (k && k.v === '**') { next(); const e = unary(); const f = b.t === 'float' || e.t === 'float' || e.v < 0; return num(Math.pow(b.v, e.v), f); } return b; }
+  function term(){
+    let a = unary();
+    for (;;) {
+      const k = peek(); if (!k || k.k !== 'op' || !['*', '/', '//', '%'].includes(k.v)) return a; next(); const b = unary();
+      if (k.v === '*') { if (a.t === 'str' && b.t === 'int') a = {t: 'str', v: a.v.repeat(b.v)}; else if (isnum(a) && isnum(b)) a = num(a.v * b.v, a.t === 'float' || b.t === 'float'); else throw new Error("TypeError: unsupported operand type(s) for *: '" + (a.t === 'str' ? 'str' : a.t) + "' and '" + b.t + "'"); }
+      else { if (!isnum(a) || !isnum(b)) throw new Error("TypeError: unsupported operand type(s) for " + k.v + ": '" + a.t + "' and '" + b.t + "'"); if (b.v === 0) throw new Error('ZeroDivisionError: ' + (k.v === '/' ? 'division by zero' : k.v === '//' ? 'integer division or modulo by zero' : 'integer modulo by zero')); const f = a.t === 'float' || b.t === 'float'; a = k.v === '/' ? num(a.v / b.v, true) : k.v === '//' ? num(pyfloor(a.v, b.v), f) : num(pymod(a.v, b.v), f); }
+    }
+  }
+  function expr(){
+    let a = term();
+    for (;;) {
+      const k = peek(); if (!k || k.k !== 'op' || (k.v !== '+' && k.v !== '-')) return a; next(); const b = term();
+      if (a.t === 'str' && b.t === 'str' && k.v === '+') a = {t: 'str', v: a.v + b.v};
+      else if (isnum(a) && isnum(b)) a = num(k.v === '+' ? a.v + b.v : a.v - b.v, a.t === 'float' || b.t === 'float');
+      else throw new Error("TypeError: unsupported operand type(s) for " + k.v + ": '" + a.t + "' and '" + b.t + "'");
+    }
+  }
+  // statement: name = expr   |  print(args)  |  expr
+  if (T.length >= 2 && T[0].k === 'id' && T[1].v === '=' && T[0].v !== 'print') { p = 2; const v = expr(); if (p < T.length) throw new Error('SyntaxError: invalid syntax'); env[T[0].v] = v; return {assign: T[0].v, value: v, show};
+  }
+  if (T.length && T[0].v === 'print' && T[1] && T[1].v === '(') {
+    p = 2; const parts = [];
+    if (peek() && peek().v !== ')') { parts.push(expr()); while (peek() && peek().v === ',') { next(); parts.push(expr()); } }
+    const c = next(); if (!c || c.v !== ')') throw new Error("SyntaxError: '(' was never closed");
+    return {printed: parts.map(show).join(' '), show};
+  }
+  const v = expr(); if (p < T.length) throw new Error('SyntaxError: invalid syntax');
+  return {value: v, show};
+}
+function pyRepr(x){ return x.t === 'str' ? "'" + x.v + "'" : x.t === 'float' ? pyf(x.v) : String(x.v); }
+</script><script>/* ===== Video 1: Starting Python ===== */
+const TP = 3.14159;           // the value of pi used in the video script
+function periodV1(L, g){ return 2 * TP * Math.sqrt(L / g); }
+
+card({
+  id: 'pendulum', kind: 'v', tag: 'Video 1 example', title: 'Period of a simple pendulum',
+  problem: 'A simple pendulum of length <i>L</i> swings where the gravitational field is <i>g</i>. In the video we typed one line of Python to find its period.<div class="eq">T = 2π √(L / g)</div>Drag the sliders. The animation swings in real time, so you can check the period with a stopwatch.',
+  init: {}, anim: 40,
+  controls: [
+    {k: 'L', label: 'Length L', min: 0.05, max: 4, step: 0.05, val: 1.0, unit: 'm', fmt: v => v.toFixed(2)},
+    {k: 'g', label: 'Gravitational field g', min: 1, max: 25, step: 0.01, val: 9.8, unit: 'm/s²', fmt: v => v.toFixed(2)},
+    {type: 'buttons', btns: [
+      {label: 'Earth 9.8', act: (S, w) => { S.g = 9.8; w.g.inp.value = 9.8; w.g.show(); }},
+      {label: 'Moon 1.62', act: (S, w) => { S.g = 1.62; w.g.inp.value = 1.62; w.g.show(); }},
+      {label: 'Mars 3.71', act: (S, w) => { S.g = 3.71; w.g.inp.value = 3.71; w.g.show(); }},
+      {label: 'Jupiter 24.79', act: (S, w) => { S.g = 24.79; w.g.inp.value = 24.79; w.g.show(); }},
+    ]},
+  ],
+  calc: S => ({T: periodV1(S.L, S.g)}),
+  lines: (S, D) => ['Period T = ' + pyf(pyround(D.T, 3)) + ' s'],
+  ref: S => (S.L === 1 && S.g === 9.8) ? DEMO.out.v1_script : null,
+  code: S => DEMO.code.v1_script.replace(/^L = [^ ]+/m, 'L = ' + pyf(S.L)).replace(/^g = [^ ]+/m, 'g = ' + pyf(S.g)),
+  plots: [
+    {draw: (cv, S, D, t) => {
+      const {c, w, h} = ctx2d(cv, 250);
+      const th0 = 0.22, th = th0 * Math.cos(2 * PI * t / D.T);
+      const p = drawPendulum(c, w, h, S.L, 4, th);
+      const n = Math.floor(t / D.T);
+      label(c, 't = ' + t.toFixed(1) + ' s', 12, 18, COL.ink, 'left', true);
+      label(c, 'complete swings counted: ' + n, 12, 38, COL.pur, 'left', true);
+      label(c, 'T = ' + D.T.toFixed(3) + ' s', w - 12, 18, COL.org, 'right', true);
+      label(c, 'L = ' + S.L.toFixed(2) + ' m', p.px + 14, (p.py + p.by) / 2 - 20, COL.mut);
+    }},
+    {draw: (cv, S, D) => {
+      const xs = [], ys = []; for (let i = 0; i <= 80; i++) { const L = 4 * i / 80; xs.push(L); ys.push(periodV1(L, S.g)); }
+      const ymax = periodV1(4, S.g) * 1.08;
+      plot(cv, 210, {xmin: 0, xmax: 4, ymin: 0, ymax, xlabel: 'length L (m)', ylabel: 'period T (s)', title: 'T grows as the square root of L',
+        series: [{t: 'line', x: xs, y: ys, c: COL.acc}, {t: 'pts', x: [S.L], y: [D.T], c: COL.org, r: 6}],
+        vlines: [{x: S.L, c: COL.org}], hlines: [{y: D.T, c: COL.org}]});
+    }},
+    {draw: (cv, S, D) => {
+      const k = 4 * PI * PI / S.g;
+      const ymax = k * 4 * 1.08;
+      plot(cv, 210, {xmin: 0, xmax: 4, ymin: 0, ymax, xlabel: 'length L (m)', ylabel: 'T² (s²)', title: 'T² against L is a straight line',
+        series: [{t: 'line', x: [0, 4], y: [0, k * 4], c: COL.grn}, {t: 'pts', x: [S.L], y: [D.T * D.T], c: COL.org, r: 6}],
+        vlines: [{x: S.L, c: COL.org}], hlines: [{y: D.T * D.T, c: COL.org}],
+        texts: [{x: 0.15, y: ymax * 0.9, s: 'slope = 4π²/g = ' + k.toFixed(3) + ' s²/m', c: COL.grn, b: true}]});
+    }},
+  ],
+  notice: 'Doubling <i>L</i> does not double <i>T</i>: it multiplies <i>T</i> by √2. But <i>T</i>² against <i>L</i> is a straight line whose slope gives <i>g</i>. This is how a student finds <i>g</i> from a pendulum experiment, and it is exactly the kind of graph Python will draw for you in Unit IV.'
+});
+
+/* ---- interactive mode and script mode ---- */
+(function(){
+  const scriptDefault = DEMO.code.v1_script;
+  const iEnv = {}; const hist = [];
+  let sEnv = {}, sPos = 0, sOut = [], sMsg = 'Press “Step” to run the first line.';
+  function stripComment(ln){ let q = null; for (let i = 0; i < ln.length; i++) { const ch = ln[i]; if (q) { if (ch === q) q = null; } else if (ch === '"' || ch === "'") q = ch; else if (ch === '#') return ln.slice(0, i); } return ln; }
+  let built = false, iPre, iInp, sTa, sMsgEl, sVars, sPre;
+  card({
+    id: 'modes', kind: 'v', tag: 'Video 1 example', title: 'Interactive mode and script mode, side by side',
+    problem: 'In <b>interactive mode</b> you type one statement and the answer comes at once. In <b>script mode</b> Python runs the whole file from top to bottom. Try both below with the same pendulum formula.',
+    noOut: true, controls: [], init: {},
+    lines: () => [], plots: [],
+    extra: (S, D, ex, redraw) => {
+      if (built) return; built = true;
+      ex.style.display = 'contents';
+      const root = ex.closest('.card'); root.querySelector('.cols').style.display = 'none';
+      const grid = h('div', {class: 'cols'});
+      // interactive
+      const L = h('div', {class: 'viz'}); L.append(h('b', null, 'Interactive mode  >>>'));
+      iPre = h('pre', {style: 'background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;min-height:150px;max-height:260px;margin:6px 0'});
+      iInp = h('input', {type: 'text', placeholder: 'type a Python line, e.g. 2 + 3', style: 'width:100%;font-family:ui-monospace,Menlo,monospace'});
+      const run = () => {
+        const line = iInp.value.trim(); if (!line) return;
+        hist.push('>>> ' + line);
+        try { const r = pyEval(stripComment(line), iEnv); if (r.printed !== undefined) hist.push(r.printed); else if (r.value && !r.assign) hist.push(pyRepr(r.value)); }
+        catch (e) { hist.push('Traceback (most recent call last):'); hist.push(String(e.message).replace(/^(\w+): /, (m, a) => a + ': ')); }
+        iInp.value = ''; iPre.textContent = hist.join('\n'); iPre.scrollTop = 1e6;
+      };
+      iInp.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+      const chips = h('div', {class: 'btns'}, ['2 + 3', 'T = 2 * 3.14159 * (1.0 / 9.8) ** 0.5', 'round(T, 3)', 'T', '7 // 2', '7 % 2', '2 ** 10', 'L'].map(s => h('button', {onclick: () => { iInp.value = s; run(); }}, s)));
+      L.append(iPre, h('div', {class: 'row'}, iInp, h('button', {class: 'pri', onclick: run}, 'Enter')), h('div', {class: 'small'}, 'Click a button, or type your own line. Variables stay in memory. Try typing “L” before you define it: you will see a NameError.'), chips,
+        h('div', {class: 'btns'}, h('button', {onclick: () => { for (const k in iEnv) delete iEnv[k]; hist.length = 0; iPre.textContent = ''; }}, 'Clear memory')));
+      // script
+      const R = h('div', {class: 'viz'}); R.append(h('b', null, 'Script mode: pendulum.py'));
+      sTa = h('textarea', {rows: 7, spellcheck: 'false', style: 'width:100%;font:12.5px/1.45 ui-monospace,Menlo,monospace;margin:6px 0;border:1px solid #dbe1ea;border-radius:8px;padding:6px'}); sTa.value = scriptDefault;
+      sMsgEl = h('div', {class: 'small', style: 'min-height:20px'}); sVars = h('div', {class: 'tiles'});
+      sPre = h('pre', {style: 'background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;min-height:44px;margin:6px 0'});
+      const lines = () => sTa.value.split('\n');
+      const reset = () => { sEnv = {}; sPos = 0; sOut = []; sMsg = 'Press “Step” to run the first line.'; paint(); };
+      const paint = () => {
+        sMsgEl.textContent = sMsg; sPre.textContent = sOut.join('\n') || '(no output yet)';
+        sVars.innerHTML = ''; Object.keys(sEnv).forEach(k => sVars.append(h('span', {class: 'tile'}, k + ' = ' + pyRepr(sEnv[k]))));
+      };
+      const step = () => {
+        const ls = lines();
+        while (sPos < ls.length && !stripComment(ls[sPos]).trim()) sPos++;
+        if (sPos >= ls.length) { sMsg = 'The script has finished. Press “Reset” to run it again.'; paint(); return false; }
+        const ln = stripComment(ls[sPos]).trim(); const num = sPos + 1; sPos++;
+        try { const r = pyEval(ln, sEnv); if (r.printed !== undefined) sOut.push(r.printed); sMsg = 'Ran line ' + num + ':  ' + ln; }
+        catch (e) { sOut.push('Traceback: error on line ' + num); sOut.push(String(e.message)); sMsg = 'Python stops at line ' + num + '. A script stops at the first error.'; sPos = ls.length; }
+        paint(); return sPos < ls.length;
+      };
+      R.append(sTa, h('div', {class: 'btns'}, h('button', {class: 'pri', onclick: step}, 'Step ▶ (one line)'), h('button', {onclick: () => { let g = 0; while (step() && g++ < 200); }}, 'Run all'), h('button', {onclick: reset}, 'Reset'), h('button', {onclick: () => { sTa.value = scriptDefault; reset(); }}, 'Restore script')),
+        sMsgEl, h('div', {class: 'small'}, 'Variables in memory:'), sVars, h('div', {class: 'small'}, 'Output:'), sPre);
+      grid.append(L, R); root.insertBefore(grid, root.querySelector('details'));
+      paint();
+    },
+    notice: 'Interactive mode forgets everything when you close it, and every line has to be typed again. A script is saved: change <code>L = 1.0</code> to <code>0.25</code>, press Reset and Run all, and the whole calculation is repeated. Edit the script above and try it.'
+  });
+})();
+
+/* ---- Appendix: where to type Python ---- */
+card({
+  id: 'where', kind: 'n', tag: 'Lecture notes: Appendix D', title: 'Where will you type and run Python?',
+  problem: 'You do not need an expensive computer. Tell the page what you have, and it picks the route from the table in your lecture notes. The Python you write is the same on every route.',
+  init: {}, noOut: true, fullExtra: true,
+  controls: [
+    {type: 'select', k: 'dev', label: 'What device will you use?', val: 'laptop', str: true, opts: [['laptop', 'My own laptop or desktop'], ['lab', 'A college lab or borrowed computer'], ['android', 'An Android phone'], ['ios', 'An iPhone or iPad']]},
+    {type: 'select', k: 'net', label: 'How is your internet?', val: 'always', str: true, opts: [['always', 'Steady whenever I practise'], ['rare', 'Only now and then']]},
+  ],
+  calc: S => {
+    let r = 0;
+    if (S.dev === 'laptop') r = 0; else if (S.dev === 'lab') r = 1;
+    else if (S.dev === 'android') r = S.net === 'always' ? 4 : 2; else r = S.net === 'always' ? 4 : 3;
+    return {r};
+  },
+  lines: () => [], plots: [],
+  extra: (S, D, ex) => {
+    const rows = [
+      ['Laptop, offline', 'Anaconda (or Python + an editor)', 'only to install', 'yes', 'the whole course; the recommended route'],
+      ['Any browser', 'nothing (Google Colab)', 'yes, always', 'yes, pre-installed', 'a shared or borrowed computer; college lab'],
+      ['Android phone', 'Pydroid 3 from Play Store', 'only to install', 'yes, via its package manager', 'practice away from a computer'],
+      ['iPhone / iPad', 'Carnets (free) or Juno', 'only to install', 'yes, pre-bundled', 'notebooks on a tablet'],
+      ['Phone browser', 'nothing (Colab in Chrome or Safari)', 'yes, always', 'yes', 'occasional use; needs a steady connection'],
+    ];
+    const steps = {
+      0: ['Download Anaconda from anaconda.com/download and run the installer with the defaults.', 'Start Anaconda Navigator and click Launch under JupyterLab.', 'Keep the course data files in one folder and start JupyterLab from that folder.'],
+      1: ['Open colab.research.google.com and sign in with a Google account.', 'Choose New notebook.', 'Type a line of Python in the cell and press Shift+Enter (or tap the play triangle).'],
+      2: ['Install Pydroid 3 from the Play Store (internet needed once).', 'Type your program and tap the yellow play button.'],
+      3: ['Install Carnets (free) or Juno once.', 'Open a notebook, type a line and run the cell.'],
+      4: ['Open Colab in Chrome or Safari on the phone.', 'Use New notebook, as on a computer. Keep a steady connection.'],
+    };
+    ex.innerHTML = '';
+    const t = h('table', {class: 't', style: 'width:100%;text-align:left'});
+    t.append(h('tr', null, ['Route', 'What you install', 'Internet', 'NumPy/Pandas', 'Best for'].map(x => h('th', {style: 'text-align:left'}, x))));
+    rows.forEach((r, i) => t.append(h('tr', {style: i === D.r ? 'background:#dcfce7;font-weight:600' : ''}, r.map(x => h('td', {style: 'text-align:left'}, x)))));
+    ex.append(h('div', {style: 'overflow-x:auto'}, t), h('div', {class: 'small'}, 'Green row: the route suggested for you.'), h('b', null, 'First steps on this route'), h('ol', null, steps[D.r].map(s => h('li', null, s))));
+  },
+  notice: 'On a laptop you can work offline once Anaconda is installed. Colab needs the internet every time, but needs no installation. Python is <i>interpreted</i>: there is no separate compile step, so “compile and run” just means “run”.'
+});
+
+buildNav();</script></body></html>
